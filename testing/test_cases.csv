@@ -1,0 +1,8 @@
+Test_Case_ID,Module,Scenario,Test_Steps,Test_Data,Expected_Result,Actual_Result,Status
+TC_01,Add Expense,Add valid expense,"Enter title, amount, category and click Add","Lunch, 120, Food","Expense added to table and Total Spent updates to ₹120.00","Expense added and Total updated to ₹120.00",Pass
+TC_02,Validation,Empty title submission,"Leave title blank, enter amount and click Add","'', 120, Food","Form prevents submission or shows error message","Required field prompt displayed",Pass
+TC_03,Validation,Zero or negative amount,"Enter valid title and amount <= 0, click Add","Auto, -50, Travel","Error message shown; expense not added","Error message shown; not added",Pass
+TC_04,Filter,Filter by category,"Add multiple categories and select Travel in Filter dropdown","Filter: Travel","Only Travel expenses displayed and Total reflects Travel only","Only Travel rows shown; Total updated",Pass
+TC_05,Filter,Reset filter to All,"Change Filter dropdown back to All Categories","Filter: All","All added expenses displayed with grand total","All rows displayed with grand total",Pass
+TC_06,Delete,Delete an expense row,"Click Delete button next to any expense","Lunch row","Row removed and Total Spent decreases accurately","Row removed and Total updated",Pass
+TC_07,Persistence,Refresh page after adding,"Add 2 expenses and press F5 to reload","Lunch (120), Auto (80)","Expenses remain saved via localStorage","Expenses remained after refresh",Pass
